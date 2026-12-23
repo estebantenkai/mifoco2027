@@ -194,6 +194,21 @@ input[type=range].rg{-webkit-appearance:none;appearance:none;width:100%;height:8
 .cross .btn{background:#fff;color:var(--i);flex:none;box-shadow:0 4px 18px rgba(0,0,0,.18)}
 .restart{text-align:center;margin:18px 0 26px}
 </style>
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DCC24FBC77U4IHGGUARG'); ttq.page();
+}(window, document, 'ttq');
+</script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1070617112332553'); fbq('init','1070617112332553'); fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1070617112332553&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -445,7 +460,7 @@ function vWelcome(){
     '<h1>Mi año en foco <span>'+YEAR+'</span></h1>'+
     '<p class="lead">Sacás una foto de cómo estás hoy, elegís dónde poner el foco y te llevás una ruta con paradas para el '+YEAR+'.</p>'+
     '<div class="pts"><span class="pt">La rueda</span><span class="pt">El foco</span><span class="pt">La ruta</span></div>'+
-    '<div class="go"><button class="btn white" data-act="start">'+(has?'Continuar donde lo dejé':'Empezar')+'</button></div>'+
+    '<div class="go" style="display:flex;flex-wrap:wrap;gap:14px"><button class="btn white" data-act="start">'+(has?'Continuar donde lo dejé':'Empezar')+'</button> <a class="btn line" href="'+focoURL('mi-anio-en-foco-inicio')+'" target="_blank" rel="noopener">Conocer el programa Foco '+YEAR+'</a></div>'+
     '</div><div class="hviz">'+heroViz()+'</div></div></div>'+footerHTML()+'</div>';
 }
 function vCierre(){
@@ -770,6 +785,11 @@ function back(){
   if(SCREENS[S.step]==='agenda'){S.oi=Math.max(0,S.foco.length-1);}
   go(S.step-1);
 }
+function medir(){   // plan enviado: conversión en Meta, TikTok y Analytics (sin datos de la persona)
+  try{if(window.fbq)fbq('track','CompleteRegistration');}catch(e){}
+  try{if(window.ttq)ttq.track('CompleteRegistration');}catch(e){}
+  try{if(window.gtag)gtag('event','plan_completado');}catch(e){}
+}
 function send(){
   var d=S.datos;if(d.web)return;
   if(d.nombre.trim().length<2)return showErr('Escribí tu nombre.');
@@ -787,7 +807,7 @@ function send(){
           lineas:objList().map(function(o){var r=s.f(o);return r.a+' — '+r.b;})};}),
         rueda:png,pdf:doc?pdfBase64(doc):'',origen:location.href};
       fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
-        .then(function(){S.sent=true;S.sentTo=payload.email;go(ST.final);})
+        .then(function(){S.sent=true;S.sentTo=payload.email;medir();go(ST.final);})
         .catch(function(){b.disabled=false;b.textContent='Armar y enviar mi plan';showErr('No pudimos enviar el mail. Revisá tu conexión e intentá de nuevo.');});
     });
   });
